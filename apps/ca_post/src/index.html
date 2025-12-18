@@ -1,0 +1,509 @@
+<template>
+  <div class="canada-post-index">
+    <div class="index-container">
+      <!-- Header Section -->
+      <header class="index-header">
+        <h1 class="main-title">Track your delivery</h1>
+        <p class="main-subtitle">Enter your tracking numbers</p>
+      </header>
+
+      <!-- Tracking Input Section -->
+      <section class="tracking-section">
+        <div class="tracking-card">
+          <label class="tracking-label" for="tracking-input">
+            Enter your tracking number
+          </label>
+          <p class="tracking-hint">Track multiple</p>
+          
+          <div class="tracking-input-wrapper">
+            <input
+              id="tracking-input"
+              type="text"
+              class="tracking-input"
+              placeholder="Enter tracking number"
+            />
+            <button class="track-button" type="button">
+              Track
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Package Tracking Status Section -->
+      <section class="timeline-section">
+        <div class="timeline-card">
+          <h2 class="timeline-title">Delivery Status</h2>
+          <p class="timeline-subtitle">Tracking Number: CP123456789CA</p>
+          
+          <div class="timeline-container">
+            <div class="timeline-item timeline-item--completed">
+              <div class="timeline-marker">
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+              </div>
+              <div class="timeline-content">
+                <div class="timeline-label">已发货</div>
+                <div class="timeline-date">2024-01-15 at 10:30 AM</div>
+              </div>
+            </div>
+
+            <div class="timeline-item timeline-item--active">
+              <div class="timeline-marker">
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+              </div>
+              <div class="timeline-content">
+                <div class="timeline-label">配送中</div>
+                <div class="timeline-date">2024-01-17 at 09:45 AM</div>
+              </div>
+            </div>
+
+            <div class="timeline-item timeline-item--pending">
+              <div class="timeline-marker">
+                <div class="timeline-dot"></div>
+              </div>
+              <div class="timeline-content">
+                <div class="timeline-label">无法确认地址</div>
+                <div class="timeline-date timeline-date--pending">Pending</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Re-submit Information Section -->
+      <section class="action-section">
+        <div class="action-card">
+          <h2 class="action-title">Complete Your Delivery Information</h2>
+          <p class="action-description">
+            To ensure successful delivery, please provide the required delivery information.
+          </p>
+          <button class="continue-button" type="button">
+            重新提交信息
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+* {
+  box-sizing: border-box;
+}
+
+.canada-post-index {
+  min-height: 100vh;
+  background: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  padding: 20px 16px 40px;
+}
+
+.index-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.index-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-top: 20px;
+}
+
+.main-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: #003087;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.main-subtitle {
+  font-size: 18px;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Tracking Section */
+.tracking-section {
+  margin-bottom: 24px;
+}
+
+.tracking-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e5e5;
+  border-top: 4px solid #E4002B;
+}
+
+.tracking-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+.tracking-hint {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.tracking-input-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.tracking-input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1a1a1a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 1px;
+}
+
+.tracking-input:focus {
+  outline: none;
+  border-color: #E4002B;
+  box-shadow: 0 0 0 3px rgba(228, 0, 43, 0.1);
+}
+
+.track-button {
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #E4002B;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.track-button:hover {
+  background: #C20024;
+  transform: translateY(-1px);
+}
+
+.track-button:active {
+  transform: translateY(0);
+}
+
+/* Timeline Section */
+.timeline-section {
+  margin-bottom: 32px;
+}
+
+.timeline-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e5e5;
+  border-top: 4px solid #003087;
+}
+
+.timeline-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.01em;
+}
+
+.timeline-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 24px 0;
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 1px;
+}
+
+.timeline-container {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -32px;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #e0e0e0;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 40px;
+  background: #e0e0e0;
+  margin-top: 4px;
+  transition: background 0.3s ease;
+}
+
+.timeline-item--completed .timeline-dot {
+  background: #003087;
+  box-shadow: 0 0 0 2px #003087;
+}
+
+.timeline-item--completed .timeline-line {
+  background: #003087;
+}
+
+.timeline-item--active .timeline-dot {
+  background: #E4002B;
+  box-shadow: 0 0 0 2px #E4002B;
+  animation: pulse 2s infinite;
+}
+
+.timeline-item--active .timeline-line {
+  background: linear-gradient(to bottom, #E4002B 0%, #e0e0e0 100%);
+}
+
+.timeline-item--pending .timeline-dot {
+  background: #ff9800;
+  box-shadow: 0 0 0 2px #ff9800;
+}
+
+.timeline-item--pending .timeline-line {
+  background: #e0e0e0;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.timeline-content {
+  flex: 1;
+  padding-left: 16px;
+}
+
+.timeline-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.timeline-item--completed .timeline-label {
+  color: #003087;
+}
+
+.timeline-item--active .timeline-label {
+  color: #E4002B;
+  font-weight: 700;
+}
+
+.timeline-item--pending .timeline-label {
+  color: #ff9800;
+  font-weight: 600;
+}
+
+.timeline-date {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+.timeline-item--completed .timeline-date {
+  color: #003087;
+}
+
+.timeline-item--active .timeline-date {
+  color: #E4002B;
+  font-weight: 600;
+}
+
+.timeline-date--pending {
+  color: #ff9800;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Action Section */
+.action-section {
+  margin-top: 32px;
+}
+
+.action-card {
+  background: linear-gradient(135deg, #E4002B 0%, #C20024 100%);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(228, 0, 43, 0.25);
+  border: 1px solid rgba(228, 0, 43, 0.1);
+}
+
+.action-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.01em;
+}
+
+.action-description {
+  font-size: 16px;
+  color: #ffffff;
+  margin: 0 0 28px 0;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.continue-button {
+  display: inline-block;
+  padding: 14px 40px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #E4002B;
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  min-width: 280px;
+}
+
+.continue-button:hover {
+  background: #f8f9fa;
+  border-color: #f8f9fa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.continue-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .canada-post-index {
+    padding: 16px 12px 32px;
+  }
+
+  .main-title {
+    font-size: 28px;
+  }
+
+  .main-subtitle {
+    font-size: 16px;
+  }
+
+  .tracking-card {
+    padding: 20px;
+  }
+
+  .tracking-input-wrapper {
+    flex-direction: column;
+  }
+
+  .track-button {
+    width: 100%;
+  }
+
+  .timeline-card {
+    padding: 20px;
+  }
+
+  .timeline-container {
+    padding-left: 28px;
+  }
+
+  .timeline-marker {
+    left: -28px;
+  }
+
+  .action-card {
+    padding: 24px 20px;
+  }
+
+  .action-title {
+    font-size: 20px;
+  }
+
+  .action-description {
+    font-size: 15px;
+  }
+
+  .continue-button {
+    padding: 14px 32px;
+    font-size: 16px;
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 24px;
+  }
+
+  .tracking-card {
+    padding: 16px;
+  }
+
+  .timeline-card {
+    padding: 16px;
+  }
+
+  .timeline-container {
+    padding-left: 24px;
+  }
+
+  .timeline-marker {
+    left: -24px;
+  }
+
+  .timeline-dot {
+    width: 14px;
+    height: 14px;
+  }
+}
+</style>
+

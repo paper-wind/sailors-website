@@ -1,0 +1,17 @@
+{
+  "name": "@sailors-website/ca_post",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1",
+  "dependencies": {
+    "@sailors-website/sailors-lib": "workspace:*"
+  }
+}
